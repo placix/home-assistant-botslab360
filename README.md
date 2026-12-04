@@ -218,7 +218,7 @@ not a verified room sweep/mop selector.
 
 ## Status recovery diagnostics
 
-The recovery trial allows the library up to 125 seconds per robot status
+The integration allows the library up to 125 seconds per robot status
 request. The library can retry selected transient network, registration and
 HTTP failures within that budget, with at most three status attempts total.
 A valid Retry-After cooldown from HTTP 429 or 503 also applies to later
@@ -228,8 +228,8 @@ The regular polling interval remains 60 seconds after a refresh finishes.
 Robots are polled in sequence, so a slow request can delay updates for other
 robots on the same entry.
 
-For this trial, enable the dedicated coordinator diagnostics and the library
-retry messages in Home Assistant:
+To investigate communication failures, enable the dedicated coordinator
+diagnostics and the library retry messages in Home Assistant:
 
 ```yaml
 logger:

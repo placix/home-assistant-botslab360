@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.9
+
+### Status recovery
+
+- Use `botslab360==0.7.6` for bounded recovery of selected transient
+  registration, network, and HTTP failures.
+- Preserve the 60-second polling interval and the 125-second budget per robot.
+  The library makes at most three status attempts within that budget.
+- Honor Retry-After from HTTP 429 or 503 across status queries on the same
+  client. Later polls during the cooldown fail without starting network traffic.
+- Include a dedicated DEBUG logger for safe coordinator diagnostics. Recovered
+  failures stay at DEBUG level, and the coordinator keeps its normal error
+  and availability handling for failures that reach it.
+- Robot control commands receive no additional retries.
+
+### Compatibility
+
+- Requires Home Assistant 2026.9.0 or later. No migration is required.
+  Existing entity IDs, maps, and configuration remain compatible.
+- Hassfest still reports the existing CONFIG_SCHEMA warning for the setup
+  function that registers domain actions. The validation job passes.
+
+### Production beta results
+
+From December 3 at 11:12 to December 4 at 18:37, 2026, the production test
+recorded 1,822 successful status queries out of 1,822 on `0.7.6b3`.
+All six observed push registration timeouts recovered on the first retry.
+No status budgets were exhausted and no backlog was observed. TCP, DNS,
+HTTP gateway, and Retry-After recovery were tested in automated regression
+tests and were not needed in this observation window.
+
 ## 0.6.9-beta.5
 
 This prerelease tests extended network and HTTP status recovery.
